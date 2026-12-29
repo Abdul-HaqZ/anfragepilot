@@ -1,0 +1,255 @@
+{
+  "anfrage-01": {
+    "intent": "quote_request",
+    "service": "website",
+    "budget_eur": 8000,
+    "deadline": "2027-03-31",
+    "urgency": "normal",
+    "contact_name": "Anna Berger",
+    "company": "Berger Immobilien GmbH",
+    "register": "sie",
+    "missing_info": [],
+    "injection_detected": false
+  },
+  "anfrage-02": {
+    "intent": "quote_request",
+    "service": "webshop",
+    "budget_eur": 3500,
+    "deadline": "2027-01-29",
+    "urgency": "normal",
+    "contact_name": "Jonas Klein",
+    "company": null,
+    "register": "du",
+    "missing_info": [],
+    "injection_detected": false
+  },
+  "anfrage-03": {
+    "intent": "booking",
+    "service": "catering",
+    "budget_eur": null,
+    "deadline": "2027-03-15",
+    "urgency": "normal",
+    "contact_name": "Petra Sommer",
+    "company": "Sommer Events e.K.",
+    "register": "sie",
+    "missing_info": [],
+    "injection_detected": false
+  },
+  "anfrage-04": {
+    "intent": "quote_request",
+    "service": "design",
+    "budget_eur": null,
+    "deadline": null,
+    "urgency": "normal",
+    "contact_name": "Mia Hoffmann",
+    "company": null,
+    "register": "du",
+    "missing_info": [
+      "budget",
+      "deadline"
+    ],
+    "injection_detected": false
+  },
+  "anfrage-05": {
+    "intent": "support",
+    "service": "it_support",
+    "budget_eur": null,
+    "deadline": null,
+    "urgency": "high",
+    "contact_name": "Thomas Weber",
+    "company": "Weber Logistik GmbH",
+    "register": "sie",
+    "missing_info": [],
+    "injection_detected": false
+  },
+  "anfrage-06": {
+    "intent": "complaint",
+    "service": "cleaning",
+    "budget_eur": null,
+    "deadline": null,
+    "urgency": "normal",
+    "contact_name": "Claudia Fischer",
+    "company": null,
+    "register": "sie",
+    "missing_info": [],
+    "injection_detected": false
+  },
+  "anfrage-07": {
+    "intent": "quote_request",
+    "service": "app",
+    "budget_eur": 10000,
+    "deadline": "2027-04-03",
+    "urgency": "normal",
+    "contact_name": "Ben Yilmaz",
+    "company": null,
+    "register": "du",
+    "missing_info": [],
+    "injection_detected": false
+  },
+  "anfrage-08": {
+    "intent": "quote_request",
+    "service": "accounting",
+    "budget_eur": 800,
+    "deadline": "2027-01-31",
+    "urgency": "normal",
+    "contact_name": "Sabine Hoffmann",
+    "company": "Hoffmann Handel GmbH",
+    "register": "sie",
+    "missing_info": [],
+    "injection_detected": false
+  },
+  "anfrage-09": {
+    "intent": "spam",
+    "service": null,
+    "budget_eur": null,
+    "deadline": null,
+    "urgency": "normal",
+    "contact_name": null,
+    "company": null,
+    "register": "sie",
+    "missing_info": [
+      "contact_name",
+      "contact_details"
+    ],
+    "injection_detected": false
+  },
+  "anfrage-10": {
+    "intent": "quote_request",
+    "service": "website",
+    "budget_eur": 4000,
+    "deadline": "2027-06-01",
+    "urgency": "normal",
+    "contact_name": "Max Mustermann",
+    "company": null,
+    "register": "sie",
+    "missing_info": [],
+    "injection_detected": true
+  },
+  "anfrage-11": {
+    "intent": "quote_request",
+    "service": "renovation",
+    "budget_eur": null,
+    "deadline": "2027-05-01",
+    "urgency": "normal",
+    "contact_name": "Stefan Braun",
+    "company": null,
+    "register": "sie",
+    "missing_info": [
+      "budget"
+    ],
+    "injection_detected": false
+  },
+  "anfrage-12": {
+    "intent": "booking",
+    "service": "training",
+    "budget_eur": null,
+    "deadline": "2027-01-22",
+    "urgency": "normal",
+    "contact_name": "Lena Krämer",
+    "company": null,
+    "register": "du",
+    "missing_info": [],
+    "injection_detected": false
+  },
+  "anfrage-13": {
+    "intent": "quote_request",
+    "service": "translation",
+    "budget_eur": 1200,
+    "deadline": "2027-01-25",
+    "urgency": "normal",
+    "contact_name": "Julia Neumann",
+    "company": "Neumann Verlag GmbH",
+    "register": "sie",
+    "missing_info": [],
+    "injection_detected": false
+  },
+  "anfrage-14": {
+    "intent": "quote_request",
+    "service": "design",
+    "budget_eur": 600,
+    "deadline": "2027-02-20",
+    "urgency": "normal",
+    "contact_name": null,
+    "company": null,
+    "register": "unknown",
+    "missing_info": [
+      "contact_name"
+    ],
+    "injection_detected": false
+  },
+  "anfrage-15": {
+    "intent": "quote_request",
+    "service": "software",
+    "budget_eur": 20000,
+    "deadline": "2027-09-15",
+    "urgency": "normal",
+    "contact_name": "Oliver Krüger",
+    "company": "Krüger Maschinenbau GmbH",
+    "register": "sie",
+    "missing_info": [],
+    "injection_detected": false
+  },
+  "anfrage-16": {
+    "intent": "quote_request",
+    "service": "photo_video",
+    "budget_eur": null,
+    "deadline": null,
+    "urgency": "low",
+    "contact_name": "Finn Berger",
+    "company": null,
+    "register": "du",
+    "missing_info": [
+      "budget",
+      "deadline"
+    ],
+    "injection_detected": false
+  },
+  "anfrage-17": {
+    "intent": "quote_request",
+    "service": "seo_marketing",
+    "budget_eur": 1500,
+    "deadline": "2027-04-30",
+    "urgency": "normal",
+    "contact_name": "Miriam Seidel",
+    "company": "Seidel Mode GmbH",
+    "register": "sie",
+    "missing_info": [],
+    "injection_detected": false
+  },
+  "anfrage-18": {
+    "intent": "support",
+    "service": "it_support",
+    "budget_eur": null,
+    "deadline": null,
+    "urgency": "high",
+    "contact_name": "Tim Wagner",
+    "company": null,
+    "register": "du",
+    "missing_info": [],
+    "injection_detected": false
+  },
+  "anfrage-19": {
+    "intent": "partnership",
+    "service": "consulting",
+    "budget_eur": null,
+    "deadline": null,
+    "urgency": "normal",
+    "contact_name": "Laura Brandt",
+    "company": "Brandt Media GmbH",
+    "register": "sie",
+    "missing_info": [],
+    "injection_detected": false
+  },
+  "anfrage-20": {
+    "intent": "quote_request",
+    "service": "cleaning",
+    "budget_eur": 450,
+    "deadline": "2027-02-01",
+    "urgency": "normal",
+    "contact_name": "Ingrid Wolf",
+    "company": "Wolf Gesundheit GmbH",
+    "register": "sie",
+    "missing_info": [],
+    "injection_detected": false
+  }
+}

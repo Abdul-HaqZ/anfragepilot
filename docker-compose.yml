@@ -1,0 +1,30 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      # SQLite in a named volume for the MVP. For PostgreSQL, set e.g.
+      # DATABASE_URL=postgresql+psycopg://user:pass@db:5432/anfragepilot
+      # and add a postgres service + psycopg to backend/requirements.txt.
+      DATABASE_URL: sqlite:////data/anfragepilot.db
+      ANFRAGEPILOT_SEED_SAMPLES: "1"
+      FRONTEND_ORIGIN: http://localhost:3000
+      # Optional local LLM gap-fill/polish (Ollama on the host):
+      # ANFRAGEPILOT_OLLAMA_URL: http://host.docker.internal:11434
+      # ANFRAGEPILOT_OLLAMA_MODEL: qwen2.5
+    volumes:
+      - anfragepilot-data:/data
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        BACKEND_URL: http://backend:8000
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+volumes:
+  anfragepilot-data:
