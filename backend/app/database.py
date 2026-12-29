@@ -90,7 +90,17 @@ class ApprovalToken(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
-DATABASE_URL = os.environ.get("DATABASE_URL", "sqlite:///./anfragepilot.db")
+def _default_database_url() -> str:
+    # On Vercel only /tmp is writable and it is ephemeral per function
+    # instance: demo state resets on cold starts/redeploys (by design for
+    # the synthetic-data demo; set DATABASE_URL to a hosted Postgres for
+    # anything persistent). Local/Docker behaviour is unchanged.
+    if os.getenv("VERCEL"):
+        return "sqlite:////tmp/anfragepilot.db"
+    return "sqlite:///./anfragepilot.db"
+
+
+DATABASE_URL = os.getenv("DATABASE_URL") or _default_database_url()
 engine = create_engine(
     DATABASE_URL,
     connect_args={"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {},

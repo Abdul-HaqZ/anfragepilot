@@ -216,3 +216,11 @@ with a real external CRM (HubSpot/Pipedrive)?
 - [x] No compliance claims; trust pack is not legal advice
 - [x] Inspiration credited; no copied code/templates
 - [x] Nothing auto-sent; human approval gate tested, including attacks
+
+## Live demo (Vercel)
+
+Single-project Vercel deployment (Next.js frontend + FastAPI as a
+Python serverless function) is prepared and documented in
+[`DEPLOY-VERCEL.md`](DEPLOY-VERCEL.md). The live demo serves
+**synthetic sample data only**; state is ephemeral and resets on
+cold starts/redeploys — do not enter real enquiries.

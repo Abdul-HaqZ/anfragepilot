@@ -107,8 +107,11 @@ export default function ReviewApp() {
           commitment guardrails, and CRM writes only after explicit human approval —
           through a least-privilege MCP tool layer. Nothing is sent automatically.
         </p>
-        <p className="mt-2 text-sm text-amber-700">
-          Demo data is synthetic (invented people and companies).
+        <p className="mt-3 max-w-3xl rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900" role="note">
+          Live demo — synthetic sample data only (invented people and
+          companies). State is stored in ephemeral serverless storage and
+          resets on cold starts/redeploys; do not enter real enquiries.
+          Nothing is sent automatically.
         </p>
       </header>
 

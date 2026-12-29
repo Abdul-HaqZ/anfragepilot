@@ -27,7 +27,8 @@ from . import services
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     init_db()
-    if os.environ.get("ANFRAGEPILOT_SEED_SAMPLES") == "1":
+    seed_default = "1" if os.environ.get("VERCEL") else "0"
+    if os.environ.get("ANFRAGEPILOT_SEED_SAMPLES", seed_default) == "1":
         db = SessionLocal()
         try:
             services.seed_samples(db)
