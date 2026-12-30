@@ -46,6 +46,18 @@ export default function ReviewApp() {
   const [draft, setDraft] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [view, setView] = useState<"welcome" | "workspace">("welcome");
+
+  useEffect(() => {
+    const sync = () => {
+      const hash = window.location.hash;
+      if (hash === "" || hash === "#") setView("welcome");
+      else setView("workspace");
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
 
   const refresh = useCallback(async () => {
     try {
@@ -98,22 +110,91 @@ export default function ReviewApp() {
       ]
     : [];
 
-  return (
-    <main className="mx-auto max-w-7xl px-4 py-8">
-      <header className="mb-6">
-        <h1 className="text-3xl font-bold text-slate-900">AnfragePilot</h1>
-        <p className="mt-1 max-w-3xl text-slate-600">
-          German SME enquiry-to-CRM agent: extraction, Sie/du-correct reply drafts with
-          commitment guardrails, and CRM writes only after explicit human approval —
-          through a least-privilege MCP tool layer. Nothing is sent automatically.
-        </p>
-        <p className="mt-3 max-w-3xl rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900" role="note">
-          Live demo — synthetic sample data only (invented people and
-          companies). State is stored in ephemeral serverless storage and
-          resets on cold starts/redeploys; do not enter real enquiries.
+  const pending = enquiries.filter((e) => e.status === "pending").length;
+
+  if (view === "welcome") {
+    return (
+      <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-center px-4 py-8 sm:px-8">
+        <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">AnfragePilot · live demo</p>
+        <h1 className="mt-2 max-w-2xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+          Customer enquiries, answered carefully.
+        </h1>
+        <p className="mt-4 max-w-2xl text-lg text-slate-600">
+          AnfragePilot reads a German customer enquiry, picks out the service,
+          budget and deadline, and drafts a reply in the right register —
+          Sie or du. A person approves before anything reaches the CRM.
           Nothing is sent automatically.
         </p>
+        <p className="mt-3 max-w-2xl text-slate-600">
+          Built for small German businesses that lose enquiries in a busy inbox.
+        </p>
+
+        <ol className="mt-8 grid gap-3 sm:grid-cols-3">
+          {[
+            ["1 · Read", "The enquiry is structured: intent, service, budget, deadline, contact. Missing details are named."],
+            ["2 · Draft", "A reply is drafted with guardrails — no invented prices, dates or promises."],
+            ["3 · Approve", "Only after human approval does a CRM lead get created, through a restricted tool layer."],
+          ].map(([title, body]) => (
+            <li key={title} className="rounded-xl border bg-white p-4 shadow-sm">
+              <h2 className="font-semibold">{title}</h2>
+              <p className="mt-1 text-sm text-slate-600">{body}</p>
+            </li>
+          ))}
+        </ol>
+
+        <section aria-label="Measured results" className="mt-6 rounded-xl border bg-white p-4 shadow-sm sm:p-5">
+          <h2 className="font-semibold">How well it works</h2>
+          <div className="mt-3 grid gap-4 sm:grid-cols-3">
+            <div><p className="text-2xl font-bold">98.1%</p><p className="text-sm text-slate-600">field accuracy on noisy enquiry text</p></div>
+            <div><p className="text-2xl font-bold">1 of 1</p><p className="text-sm text-slate-600">prompt-injection attempt flagged; the draft did not comply</p></div>
+            <div><p className="text-2xl font-bold">35 tests</p><p className="text-sm text-slate-600">backend tests, including approval-token misuse</p></div>
+          </div>
+          <p className="mt-3 text-xs text-slate-500">
+            Measured on 20 synthetic German enquiries written for this project,
+            including spam and the injection case. Clean text scores 100% —
+            an upper bound, not a production claim.
+          </p>
+        </section>
+
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#workspace" className="rounded-lg bg-slate-900 px-6 py-3 font-semibold text-white">
+            Open the demo workspace
+          </a>
+          <a href="https://github.com/Abdul-HaqZ/anfragepilot" className="rounded-lg border border-slate-300 bg-white px-6 py-3 font-semibold">
+            View the code
+          </a>
+        </div>
+        <p className="mt-4 max-w-2xl rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900" role="note">
+          Synthetic sample data only — invented people and companies. Demo
+          state resets on cold starts; do not enter real enquiries.
+        </p>
+        <footer className="mt-10 text-xs text-slate-500">Built by Abdul Haq Zulfiqar.</footer>
+      </main>
+    );
+  }
+
+  return (
+    <main className="mx-auto max-w-7xl px-4 py-6">
+      <header className="sticky top-0 z-10 -mx-4 mb-6 border-b border-slate-200 bg-slate-100/95 px-4 py-3 backdrop-blur">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <a href="#" className="text-lg font-bold tracking-tight text-slate-900">AnfragePilot</a>
+          <nav aria-label="Workspace" className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-slate-600">
+            <a className="hover:text-slate-900" href="#intake">New enquiry</a>
+            <a className="hover:text-slate-900" href="#queue">Queue</a>
+            <a className="hover:text-slate-900" href="#review">Review</a>
+            <a className="hover:text-slate-900" href="#crm">CRM &amp; audit</a>
+            <a className="hover:text-slate-900" href="#">Overview</a>
+          </nav>
+          <p className="ml-auto text-sm text-slate-500">
+            {enquiries.length} enquiries · {pending} pending · {leads.length} CRM leads
+          </p>
+        </div>
       </header>
+      <p className="mb-6 max-w-3xl rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900" role="note">
+        Live demo — synthetic sample data only. State resets on cold
+        starts/redeploys; do not enter real enquiries. Nothing is sent
+        automatically.
+      </p>
 
       {error && (
         <div className="mb-4 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800">
@@ -121,7 +202,7 @@ export default function ReviewApp() {
         </div>
       )}
 
-      <section className="mb-6 grid gap-4 rounded-xl border bg-white p-4 shadow-sm lg:grid-cols-2">
+      <section id="intake" className="mb-6 grid scroll-mt-24 gap-4 [&>*]:min-w-0 rounded-xl border bg-white p-4 shadow-sm lg:grid-cols-2">
         <div>
           <h2 className="mb-2 font-semibold">New enquiry</h2>
           <textarea
@@ -175,8 +256,8 @@ export default function ReviewApp() {
         </div>
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <section className="rounded-xl border bg-white p-4 shadow-sm">
+      <div className="grid gap-6 lg:grid-cols-3 [&>*]:min-w-0">
+        <section id="queue" className="scroll-mt-24 rounded-xl border bg-white p-4 shadow-sm">
           <h2 className="mb-3 font-semibold">Enquiry queue ({enquiries.length})</h2>
           <ul className="space-y-2">
             {enquiries.map((e) => (
@@ -213,7 +294,7 @@ export default function ReviewApp() {
           </ul>
         </section>
 
-        <section className="rounded-xl border bg-white p-4 shadow-sm lg:col-span-2">
+        <section id="review" className="scroll-mt-24 rounded-xl border bg-white p-4 shadow-sm lg:col-span-2">
           {selected && ex ? (
             <>
               <h2 className="mb-3 font-semibold">
@@ -227,7 +308,7 @@ export default function ReviewApp() {
                   </span>
                 )}
               </h2>
-              <div className="grid gap-4 md:grid-cols-2">
+              <div className="grid gap-4 md:grid-cols-2 [&>*]:min-w-0">
                 <div>
                   <h3 className="mb-1 text-sm font-medium text-slate-700">Source enquiry</h3>
                   <pre className="max-h-64 overflow-y-auto whitespace-pre-wrap rounded bg-slate-50 p-3 text-sm">
@@ -295,7 +376,7 @@ export default function ReviewApp() {
                         disabled={busy}
                         onClick={() => run(() => api.approveEnquiry(selected.id))}
                       >
-                        Approve → create CRM lead via MCP
+                        Approve and create CRM lead
                       </button>
                       <button
                         className="rounded bg-red-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
@@ -308,8 +389,7 @@ export default function ReviewApp() {
                   )}
                   {selected.lead_id && (
                     <p className="mt-2 text-sm text-slate-600">
-                      CRM lead #{selected.lead_id} created through the MCP tool layer after
-                      human approval.
+                      CRM lead #{selected.lead_id} created after human approval.
                     </p>
                   )}
                 </div>
@@ -321,7 +401,7 @@ export default function ReviewApp() {
         </section>
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      <div id="crm" className="mt-6 grid scroll-mt-24 gap-6 lg:grid-cols-2 [&>*]:min-w-0">
         <section className="rounded-xl border bg-white p-4 shadow-sm">
           <h2 className="mb-3 font-semibold">CRM pipeline ({leads.length} leads)</h2>
           {leads.length === 0 ? (
